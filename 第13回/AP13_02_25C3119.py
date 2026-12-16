@@ -9,27 +9,27 @@ def bubble_sort(data, command):
             if swap:
                 data[j], data[j + 1] = data[j + 1], data[j]
 
+if __name__ == "__main__":
+    n = int(input())
+    data = [list(map(int, input().split())) for i in range(n)]
 
-n = int(input())
-data = [list(map(int, input().split())) for i in range(n)]
+    while True:
+        command = int(input())
 
-while True:
-    command = int(input())
+        if command == 99:
+            print("終了")
+            break
 
-    if command == 99:
-        print("終了")
-        break
+        if command == 0:
+            print("学生番号でソート")
+        elif command == 1:
+            print("英語の成績でソート")
+        elif command == 2:
+            print("数学の成績でソート")
+        elif command == 3:
+            print("国語の成績でソート")
+        else:
+            continue
 
-    if command == 0:
-        print("学生番号でソート")
-    elif command == 1:
-        print("英語の成績でソート")
-    elif command == 2:
-        print("数学の成績でソート")
-    elif command == 3:
-        print("国語の成績でソート")
-    else:
-        continue
-
-    bubble_sort(data, command)
-    print(*data, sep="\n")
+        bubble_sort(data, command)
+        print(*data, sep="\n")
